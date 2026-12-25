@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Games | {{ company_name }}{% endblock %}
+{% block content %}
+<section class="page-head theme-indigo"><div class="wrap">
+  <h1>Our games</h1>
+  <nav class="filters" aria-label="Filter games">
+    <a href="{% url 'games:list' %}"{% if not status %} aria-current="true"{% endif %}>All</a>
+    {% for value, label in statuses %}<a href="?status={{ value }}"{% if status == value %} aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}
+  </nav>
+</div></section>
+<div class="wrap section">
+  {% if games %}
+  <h2 class="sr-only">Results</h2>
+  <div class="tiles">{% for game in games %}{% include "includes/game_tile.html" %}{% endfor %}</div>
+  {% else %}<p class="empty">Nothing here right now. <a href="{% url 'games:list' %}">See all games</a></p>{% endif %}
+</div>
+{% endblock %}

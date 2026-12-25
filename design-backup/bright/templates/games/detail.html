@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ game.title }} | {{ company_name }}{% endblock %}
+{% block description %}{{ game.tagline }}{% endblock %}
+{% block content %}
+<section class="feature feature-page theme-{{ game.colour }}">
+  <div class="feature-art">{% include "includes/art.html" %}</div>
+  <div class="feature-text">
+    <p class="status">{% include "includes/release.html" %}</p>
+    <h1>{{ game.title }}</h1>
+    <p class="lead">{{ game.tagline }}</p>
+    {% if game.store_url or game.trailer_url %}<div class="actions">
+      {% if game.store_url %}<a class="button" href="{{ game.store_url }}">{% if game.status == 'out-now' %}Buy the game{% else %}Add to wishlist{% endif %}</a>{% endif %}
+      {% if game.trailer_url %}<a class="button button-light" href="{{ game.trailer_url }}">Watch trailer</a>{% endif %}
+    </div>{% endif %}
+  </div>
+</section>
+<div class="wrap section detail">
+  <div class="prose">{{ game.description|linebreaks }}</div>
+  <dl class="facts">
+    <div><dt>Genre</dt><dd>{{ game.genre }}</dd></div>
+    <div><dt>Players</dt><dd>{{ game.players }}</dd></div>
+    {% with platforms=game.platforms.all %}{% if platforms %}<div><dt>Platforms</dt><dd>{% for p in platforms %}{{ p }}{% if not forloop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}{% endwith %}
+    <div><dt>Release</dt><dd>{% if game.release_date %}{{ game.release_date|date:"j F Y" }}{% else %}To be announced{% endif %}</dd></div>
+  </dl>
+</div>
+{% if posts %}<section class="wrap section"><h2>{{ game.title }} news</h2><ul class="rows">{% for post in posts %}{% include "includes/post_row.html" %}{% endfor %}</ul></section>{% endif %}
+{% if other_games %}<section class="wrap section"><h2>Play something else</h2><div class="tiles">{% for game in other_games %}{% include "includes/game_tile.html" %}{% endfor %}</div></section>{% endif %}
+{% endblock %}

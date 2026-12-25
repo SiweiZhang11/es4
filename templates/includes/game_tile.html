@@ -1,0 +1,8 @@
+<a class="tile theme-{{ game.colour }}" href="{{ game.get_absolute_url }}">
+  <div class="tile-art">{% include "includes/art.html" %}</div>
+  <div class="tile-text">
+    <h3>{{ game.title }}</h3>
+    <p>{{ game.tagline }}</p>
+    <p class="tile-status">{% include "includes/release.html" %}</p>
+  </div>
+</a>

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}{{ company_name }}: games worth sharing a sofa for{% endblock %}
+{% block body_class %}home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-text">
+    <h1>Games worth sharing a sofa for</h1>
+    <div>
+      <p>{{ company_name }} is an independent studio. We make odd, friendly games that are easy to pick up and hard to put down.</p>
+      <a class="button" href="{% url 'games:list' %}">See our games</a>
+    </div>
+  </div>
+  <div class="cast" role="group" aria-label="Poke the letters">
+    <button class="character" type="button" aria-label="Make the E jump">
+      <svg viewBox="0 0 260 340" aria-hidden="true">
+        <path class="feet" d="M84 298v30h-22M160 298v30h22"/>
+        <path class="limb" fill="none" stroke="#FF5A3C" d="M202 62H66v206h136M66 165h116"/>
+        <g class="eyes"><circle cx="104" cy="62" r="21"/><circle cx="160" cy="62" r="21"/></g>
+        <g class="pupils"><circle cx="104" cy="62" r="10"/><circle cx="160" cy="62" r="10"/></g>
+        <path class="mouth" d="M108 160q24 24 48 0"/>
+      </svg>
+    </button>
+    <button class="character" type="button" aria-label="Make the S jump">
+      <svg viewBox="0 0 260 340" aria-hidden="true">
+        <path class="feet" d="M100 290v38H78M164 290v38h22"/>
+        <path class="limb" fill="none" stroke="#FFC928" d="M198 88C184 48 62 46 62 112c0 60 140 44 140 106 0 66-126 64-142 18"/>
+        <g class="eyes"><circle cx="104" cy="66" r="21"/><circle cx="160" cy="66" r="21"/></g>
+        <g class="pupils"><circle cx="104" cy="66" r="10"/><circle cx="160" cy="66" r="10"/></g>
+        <circle class="mouth-open" cx="132" cy="164" r="14"/>
+      </svg>
+    </button>
+    <button class="character" type="button" aria-label="Make the 4 jump">
+      <svg viewBox="0 0 260 340" aria-hidden="true">
+        <path class="feet" d="M160 290v38h-22M188 290v38h22"/>
+        <path class="limb" fill="#FF9CCB" stroke="#FF9CCB" d="M174 268V62L46 200h168"/>
+        <g class="eyes"><circle cx="126" cy="106" r="21"/><circle cx="180" cy="106" r="21"/></g>
+        <g class="pupils"><circle cx="126" cy="106" r="10"/><circle cx="180" cy="106" r="10"/></g>
+        <path class="mouth" d="M106 196q24 24 48 0"/>
+      </svg>
+    </button>
+  </div>
+</section>
+
+{% if featured %}
+<section class="feature theme-{{ featured.colour }}">
+  <div class="feature-art">{% include "includes/art.html" with game=featured %}</div>
+  <div class="feature-text">
+    <p class="status">{% include "includes/release.html" with game=featured %}</p>
+    <h2>{{ featured.title }}</h2>
+    <p class="lead">{{ featured.tagline }}</p>
+    <a class="button" href="{{ featured.get_absolute_url }}">Visit {{ featured.title }}</a>
+  </div>
+</section>
+{% endif %}
+
+{% if games %}
+<section class="wrap section">
+  <h2>More from the toy box</h2>
+  <div class="tiles">{% for game in games %}{% include "includes/game_tile.html" %}{% endfor %}</div>
+</section>
+{% endif %}
+
+{% if posts %}
+<section class="wrap section">
+  <div class="section-head"><h2>News</h2><a href="{% url 'news:list' %}">All news</a></div>
+  <ul class="rows">{% for post in posts %}{% include "includes/post_row.html" %}{% endfor %}</ul>
+</section>
+{% endif %}
+
+{% if job_count %}
+<section class="join theme-yellow">
+  <div class="wrap join-row">
+    <h2>Come and make something silly with us</h2>
+    <a class="button" href="{% url 'careers:list' %}">See {{ job_count }} open role{{ job_count|pluralize }}</a>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

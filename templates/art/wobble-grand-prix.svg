@@ -1,0 +1,22 @@
+<svg class="art" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <rect width="600" height="450" fill="#2A1F52"/>
+  <circle cx="110" cy="300" r="110" fill="#382B69"/><circle cx="500" cy="300" r="140" fill="#382B69"/>
+  <rect y="350" width="600" height="100" fill="#0A1020"/>
+  <g fill="#D6E2F0"><path d="M0 350h40v20H0zM80 350h40v20H80zM160 350h40v20h-40zM240 350h40v20h-40zM320 350h40v20h-40zM400 350h40v20h-40zM480 350h40v20h-40zM560 350h40v20h-40z"/><path d="M40 370h40v20H40zM120 370h40v20h-40zM200 370h40v20h-40zM280 370h40v20h-40zM360 370h40v20h-40zM440 370h40v20h-40zM520 370h40v20h-40z"/></g>
+  <path d="M20 170h70M40 214h40M6 258h60" stroke="#D6E2F0" stroke-width="12" stroke-linecap="round"/>
+  <g class="art-move">
+    <linearGradient id="headlight"><stop offset="0" stop-color="#F4E9A8" stop-opacity=".6"/><stop offset=".7" stop-color="#F4E9A8" stop-opacity="0"/></linearGradient>
+    <path d="M496 250L640 190v170L496 276z" fill="url(#headlight)"/>
+    <path d="M196 214c4-92 48-130 112-130s104 38 114 130z" fill="#8FD9EE"/>
+    <path d="M104 336c-8-84 12-128 72-132 40-2 60 8 124 8s90-14 142-4c70 12 92 58 82 128z" fill="#3A9FC4"/>
+    <path d="M134 262c4-22 16-32 38-34" fill="none" stroke="#D6E2F0" stroke-width="12" stroke-linecap="round"/>
+    <path d="M236 150c8-20 22-30 38-34" fill="none" stroke="#D6E2F0" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="318" cy="162" r="40" fill="#E9DDAA"/><path d="M276 158a42 42 0 0 1 84 0z" fill="#C77BE0"/>
+    <circle cx="334" cy="172" r="6" fill="#0A1020"/><path d="M320 186q12 8 22 0" fill="none" stroke="#0A1020" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="308" cy="78" r="17" fill="#C77BE0"/><path d="M308 62q4-22 22-28" fill="none" stroke="#0A1020" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="322" cy="272" r="40" fill="#D6E2F0"/><path d="M328 250v44M328 250l-24 28h34" fill="none" stroke="#0A1020" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="496" cy="262" r="16" fill="#F4E9A8"/>
+  </g>
+  <g fill="#0A1020"><circle cx="190" cy="336" r="50"/><circle cx="440" cy="336" r="50"/></g>
+  <g fill="#E9DDAA"><circle cx="190" cy="336" r="24"/><circle cx="440" cy="336" r="24"/></g>
+</svg>

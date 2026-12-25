@@ -1,0 +1,7 @@
+<svg class="art" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <g class="art-move">
+    <rect x="120" y="150" width="360" height="200" rx="100" fill="#A9BDD3"/>
+    <path d="M210 206v88M166 250h88" stroke="#0A1020" stroke-width="28" stroke-linecap="round"/>
+    <circle cx="362" cy="272" r="20" fill="#B98AE0"/><circle cx="414" cy="228" r="20" fill="#3FA79B"/>
+  </g>
+</svg>

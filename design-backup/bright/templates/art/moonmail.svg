@@ -1,0 +1,22 @@
+<svg class="art" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <rect width="600" height="450" fill="#2B2A6B"/>
+  <g fill="#FFF"><circle cx="70" cy="190" r="4"/><circle cx="180" cy="50" r="5"/><circle cx="330" cy="36" r="3"/><circle cx="560" cy="210" r="4"/><circle cx="40" cy="40" r="3"/><circle cx="420" cy="180" r="3"/></g>
+  <circle cx="96" cy="112" r="46" fill="#FF9CCB"/><circle cx="82" cy="98" r="9" fill="#E97FB3"/><circle cx="112" cy="126" r="13" fill="#E97FB3"/>
+  <circle cx="520" cy="92" r="34" fill="#2FC47A"/><ellipse cx="520" cy="92" rx="60" ry="11" fill="none" stroke="#FFF" stroke-width="7" transform="rotate(-18 520 92)"/>
+  <circle cx="300" cy="560" r="290" fill="#FFC928"/>
+  <g fill="#F0AE0C"><ellipse cx="190" cy="350" rx="34" ry="16"/><ellipse cx="410" cy="400" rx="46" ry="20"/><ellipse cx="300" cy="312" rx="20" ry="8"/></g>
+  <path d="M424 300h12v-76h-12z" fill="#1D1B3A"/>
+  <path d="M388 236v-32a26 26 0 0 1 26-26h50a26 26 0 0 1 26 26v32z" fill="#5CC8FF"/>
+  <path d="M388 236v-32a26 26 0 0 1 52 0v32z" fill="#1D1B3A"/>
+  <path d="M470 182h8v-34h24v18h-16v16z" fill="#FF5A3C"/>
+  <g class="art-move">
+    <g transform="rotate(-14 250 170)">
+      <path d="M96 136l-52 14 30 20-34 16 56 18z" fill="#FF5A3C"/><path d="M100 150l-26 20 26 20z" fill="#FFC928"/>
+      <path d="M118 104l-40-30h80zM118 236l-40 30h80z" fill="#5CC8FF"/>
+      <rect x="92" y="96" width="250" height="148" rx="18" fill="#FFF"/>
+      <path d="M100 104l117 88 117-88" fill="none" stroke="#1D1B3A" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="217" cy="190" r="25" fill="#FF5A3C"/>
+      <path d="M205 186h.1M229 186h.1" stroke="#1D1B3A" stroke-width="8" stroke-linecap="round"/><path d="M208 197q9 9 18 0" fill="none" stroke="#1D1B3A" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

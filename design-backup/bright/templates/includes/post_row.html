@@ -1,0 +1,7 @@
+<li class="row">
+  <time datetime="{{ post.published_at|date:'Y-m-d' }}">{{ post.published_at|date:"j M Y" }}</time>
+  <div>
+    <h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+    <p>{{ post.summary }}</p>
+  </div>
+</li>

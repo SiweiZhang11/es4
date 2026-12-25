@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}About | {{ company_name }}{% endblock %}
+{% block content %}
+<section class="page-head theme-pink"><div class="wrap">
+  <h1>We take silly ideas seriously</h1>
+  <p class="lead">{{ company_name }} is an independent game studio. Every game here started as a joke that somebody refused to drop.</p>
+</div></section>
+<div class="wrap section prose-columns">
+  <section><h2>Play comes first</h2><p>We build the smallest playable version before we write a plan. If it makes someone laugh in the first minute, it gets a second week.</p></section>
+  <section><h2>Room for everyone</h2><p>Remappable controls, readable text and more than one way to follow the action go in from the start. A game for the whole sofa has to work for the whole sofa.</p></section>
+  <section><h2>Finished means finished</h2><p>You buy the game and you get the game. Updates fix things and add things. They never take things away.</p></section>
+</div>
+<section class="join theme-sky"><div class="wrap join-row">
+  <h2>Want to say hello?</h2><a class="button" href="{% url 'pages:contact' %}">Contact us</a>
+</div></section>
+{% endblock %}

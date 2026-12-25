@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Careers | {{ company_name }}{% endblock %}
+{% block content %}
+<section class="page-head theme-tomato"><div class="wrap"><h1>Work with us</h1><p class="lead">Small teams, short meetings and a lot of prototypes.</p></div></section>
+<div class="wrap section">
+  <h2>Open roles</h2>
+  {% if jobs %}<ul class="rows">{% for job in jobs %}
+    <li class="row"><span>{{ job.team }}</span><div><h3><a href="{{ job.get_absolute_url }}">{{ job.title }}</a></h3><p>{{ job.summary }}</p><p class="row-meta">{{ job.location }}, {{ job.get_contract_display|lower }}</p></div></li>
+  {% endfor %}</ul>
+  {% else %}<p class="empty">We have no open roles right now. You can still <a href="{% url 'pages:contact' %}?topic=jobs">introduce yourself</a>.</p>{% endif %}
+</div>
+{% endblock %}

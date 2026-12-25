@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} | {{ company_name }}{% endblock %}
+{% block description %}{{ post.summary }}{% endblock %}
+{% block content %}
+{% with game=post.visible_game %}
+<article>
+  <header class="page-head theme-{{ game.colour|default:'green' }}"><div class="wrap">
+    <h1>{{ post.title }}</h1>
+    <p class="lead">{{ post.summary }}</p>
+    <time datetime="{{ post.published_at|date:'Y-m-d' }}">{{ post.published_at|date:"j F Y" }}</time>
+  </div></header>
+  <div class="wrap section narrow"><div class="prose">{{ post.body|linebreaks }}</div>
+    <p class="after"><a href="{% url 'news:list' %}">All news</a></p>
+  </div>
+</article>
+{% if game %}<section class="wrap section narrow"><h2>About the game</h2><div class="tiles tiles-one">{% include "includes/game_tile.html" %}</div></section>{% endif %}
+{% endwith %}
+{% endblock %}

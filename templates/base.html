@@ -1,0 +1,46 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ company_name }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ company_name }} is an independent game studio making playful games to share.{% endblock %}">
+  <link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@115,700..800&family=Onest:wght@400..700&display=swap">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <script src="{% static 'js/site.js' %}" defer></script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap site-header-row">
+      <a class="logo" href="{% url 'pages:home' %}">{{ company_name }}</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" class="nav" aria-label="Main">
+        {% with section=request.resolver_match.app_name page=request.resolver_match.view_name %}
+        <a href="{% url 'games:list' %}"{% if section == 'games' %} aria-current="true"{% endif %}>Games</a>
+        <a href="{% url 'news:list' %}"{% if section == 'news' %} aria-current="true"{% endif %}>News</a>
+        <a href="{% url 'pages:about' %}"{% if page == 'pages:about' %} aria-current="page"{% endif %}>About</a>
+        <a href="{% url 'careers:list' %}"{% if section == 'careers' %} aria-current="true"{% endif %}>Careers</a>
+        <a href="{% url 'pages:contact' %}"{% if page == 'pages:contact' %} aria-current="page"{% endif %}>Contact</a>
+        {% endwith %}
+      </nav>
+    </div>
+  </header>
+  <main id="main">{% block content %}{% endblock %}</main>
+  <footer class="site-footer">
+    <div class="wrap site-footer-row">
+      <p class="site-footer-line">Go on, one more level.</p>
+      <nav aria-label="Footer">
+        <a href="{% url 'games:list' %}">Games</a>
+        <a href="{% url 'news:list' %}">News</a>
+        <a href="{% url 'careers:list' %}">Careers</a>
+        <a href="{% url 'pages:contact' %}">Contact</a>
+      </nav>
+      <p>© {% now "Y" %} {{ company_name }}</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}News | {{ company_name }}{% endblock %}
+{% block content %}
+<section class="page-head theme-green"><div class="wrap"><h1>News</h1><p class="lead">Release dates, updates and notes from the workshop.</p></div></section>
+<div class="wrap section">
+  {% if posts %}<h2 class="sr-only">Posts</h2><ul class="rows">{% for post in posts %}{% include "includes/post_row.html" %}{% endfor %}</ul>
+  {% else %}<p class="empty">No news yet. Check back soon.</p>{% endif %}
+  {% if is_paginated %}<nav class="pager" aria-label="Pages">
+    {% if page_obj.has_previous %}<a class="button" href="?page={{ page_obj.previous_page_number }}">Newer posts</a>{% endif %}
+    {% if page_obj.has_next %}<a class="button" href="?page={{ page_obj.next_page_number }}">Older posts</a>{% endif %}
+  </nav>{% endif %}
+</div>
+{% endblock %}

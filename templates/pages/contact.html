@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Contact | {{ company_name }}{% endblock %}
+{% block content %}
+<section class="page-head theme-ocean"><div class="wrap">
+  <h1>Write to us</h1>
+  <p class="lead">Bugs, press, job applications or a drawing of your jelly car.</p>
+</div></section>
+<div class="wrap section narrow">
+  {% for message in messages %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+  {% if form.errors %}<p class="notice notice-error" role="alert">Your message was not sent. Check the fields marked below.</p>{% endif %}
+  <form method="post" action="{% url 'pages:contact' %}" class="form">
+    {% csrf_token %}
+    {% for field in form %}{% if field.name != 'website' %}
+    <div class="field">
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {{ field.errors }}
+    </div>
+    {% endif %}{% endfor %}
+    <div class="trap" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <button class="button" type="submit">Send message</button>
+  </form>
+</div>
+{% endblock %}
