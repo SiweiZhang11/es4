@@ -23,7 +23,6 @@
         <a href="{% url 'games:list' %}"{% if section == 'games' %} aria-current="true"{% endif %}>Games</a>
         <a href="{% url 'news:list' %}"{% if section == 'news' %} aria-current="true"{% endif %}>News</a>
         <a href="{% url 'pages:about' %}"{% if page == 'pages:about' %} aria-current="page"{% endif %}>About</a>
-        <a href="{% url 'careers:list' %}"{% if section == 'careers' %} aria-current="true"{% endif %}>Careers</a>
         <a href="{% url 'pages:contact' %}"{% if page == 'pages:contact' %} aria-current="page"{% endif %}>Contact</a>
         {% endwith %}
       </nav>
@@ -36,7 +35,6 @@
       <nav aria-label="Footer">
         <a href="{% url 'games:list' %}">Games</a>
         <a href="{% url 'news:list' %}">News</a>
-        <a href="{% url 'careers:list' %}">Careers</a>
         <a href="{% url 'pages:contact' %}">Contact</a>
       </nav>
       <p>© {% now "Y" %} {{ company_name }}</p>

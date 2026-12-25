@@ -7,7 +7,6 @@ from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
 
-from careers.models import Job
 from games.models import Game
 from news.models import Post
 
@@ -18,7 +17,7 @@ CONTACT = {'name': 'Sam', 'email': 'sam@example.com', 'topic': 'general', 'messa
 
 class EmptySiteTests(TestCase):
     def test_pages_work_without_content(self):
-        for name in ['pages:home', 'pages:about', 'pages:contact', 'games:list', 'news:list', 'careers:list']:
+        for name in ['pages:home', 'pages:about', 'pages:contact', 'games:list', 'news:list']:
             with self.subTest(name):
                 self.assertEqual(self.client.get(reverse(name)).status_code, 200)
 
@@ -33,7 +32,7 @@ class SiteTests(TestCase):
 
     def test_every_page_renders(self):
         self.assertContains(self.client.get(reverse('pages:home')), 'Soup Kingdom')
-        for item in [*Game.objects.all(), *Post.objects.all(), *Job.objects.all()]:
+        for item in [*Game.objects.all(), *Post.objects.all()]:
             with self.subTest(item):
                 self.assertContains(self.client.get(item.get_absolute_url()), item.title)
 
@@ -46,9 +45,9 @@ class SiteTests(TestCase):
 
     def test_seeding_again_keeps_edits(self):
         Game.objects.filter(slug='moonmail').update(tagline='Edited')
-        counts = Game.objects.count(), Post.objects.count(), Job.objects.count()
+        counts = Game.objects.count(), Post.objects.count()
         call_command('seed_demo', stdout=StringIO())
-        self.assertEqual(counts, (Game.objects.count(), Post.objects.count(), Job.objects.count()))
+        self.assertEqual(counts, (Game.objects.count(), Post.objects.count()))
         self.assertEqual(Game.objects.get(slug='moonmail').tagline, 'Edited')
 
     def test_games_filter_by_status(self):
@@ -56,6 +55,16 @@ class SiteTests(TestCase):
         self.assertEqual([g.slug for g in response.context['games']], ['wobble-grand-prix'])
         response = self.client.get(reverse('games:list'), {'status': 'rubbish'})
         self.assertEqual(len(response.context['games']), 5)
+
+    def test_download_button_needs_a_store_link(self):
+        game = Game.objects.get(slug='moonmail')
+        self.assertNotContains(self.client.get(game.get_absolute_url()), 'Download')
+        Game.objects.filter(pk=game.pk).update(store_url='https://store.example/moonmail')
+        self.assertContains(
+            self.client.get(game.get_absolute_url()),
+            '<a class="button" href="https://store.example/moonmail">Download</a>',
+            html=True,
+        )
 
     def test_hidden_game_is_not_linked_anywhere(self):
         game = Game.objects.get(slug='hush-volcano')
@@ -74,11 +83,6 @@ class SiteTests(TestCase):
                 self.assertNotContains(self.client.get(reverse('news:list')), post.title)
                 post.save()
 
-    def test_closed_job_is_hidden(self):
-        job = Job.objects.first()
-        Job.objects.filter(pk=job.pk).update(is_open=False)
-        self.assertEqual(self.client.get(job.get_absolute_url()).status_code, 404)
-
     def test_contact_saves_message(self):
         response = self.client.post(reverse('pages:contact'), CONTACT, follow=True)
         self.assertContains(response, 'Message received')
@@ -93,17 +97,12 @@ class SiteTests(TestCase):
         self.client.post(reverse('pages:contact'), {**CONTACT, 'website': 'http://spam.example'})
         self.assertFalse(ContactMessage.objects.exists())
 
-    def test_apply_link_prefills_contact_form(self):
-        response = self.client.get(reverse('pages:contact'), {'job': '2d-animator'})
-        self.assertEqual(response.context['form'].initial['topic'], 'jobs')
-        self.assertContains(response, 'the 2D animator role')
-
     def test_admin_pages_load(self):
         ContactMessage.objects.create(**CONTACT)
         self.client.force_login(get_user_model().objects.create_superuser('test-admin'))
-        for model in ['games_game', 'games_platform', 'news_post', 'careers_job', 'pages_contactmessage']:
+        for model in ['games_game', 'games_platform', 'news_post', 'pages_contactmessage']:
             with self.subTest(model):
                 self.assertEqual(self.client.get(reverse(f'admin:{model}_changelist')).status_code, 200)
-        for model in ['games_game', 'news_post', 'careers_job']:
+        for model in ['games_game', 'news_post']:
             with self.subTest(model):
                 self.assertEqual(self.client.get(reverse(f'admin:{model}_add')).status_code, 200)

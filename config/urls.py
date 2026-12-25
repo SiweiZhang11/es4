@@ -11,7 +11,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('games/', include('games.urls')),
     path('news/', include('news.urls')),
-    path('careers/', include('careers.urls')),
     path('', include('pages.urls')),
 ]
 

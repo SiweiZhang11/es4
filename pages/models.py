@@ -6,7 +6,6 @@ class ContactMessage(models.Model):
         GENERAL = 'general', 'Something general'
         SUPPORT = 'support', 'Help with a game'
         PRESS = 'press', 'Press and creators'
-        JOBS = 'jobs', 'Working here'
 
     name = models.CharField(max_length=100)
     email = models.EmailField()
