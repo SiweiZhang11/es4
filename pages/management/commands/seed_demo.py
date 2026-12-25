@@ -3,7 +3,6 @@ from datetime import date, datetime, timezone
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
-from careers.models import Job
 from games.models import Game, Platform
 from news.models import Post
 
@@ -106,31 +105,9 @@ POSTS = [
     },
 ]
 
-JOBS = [
-    {
-        'slug': 'gameplay-programmer', 'title': 'Gameplay programmer', 'team': 'Code',
-        'location': 'Remote', 'contract': 'full-time',
-        'summary': 'Make jelly behave like jelly, then make it fun to drive.',
-        'description': (
-            'You will own player-facing features on Wobble Grand Prix, from first prototype to final polish.\n\n'
-            'You should be comfortable in C# or C++, happy to throw a prototype away and able to explain a '
-            'physics bug to an artist.'
-        ),
-    },
-    {
-        'slug': '2d-animator', 'title': '2D animator', 'team': 'Art',
-        'location': 'Remote', 'contract': 'fixed-term',
-        'summary': 'Give a sleepy volcano a personality.',
-        'description': (
-            'You will animate the volcano and the villagers of Hush, Volcano over a twelve-month contract.\n\n'
-            'Send us a reel that shows timing and character. Student and personal work both count.'
-        ),
-    },
-]
-
 
 class Command(BaseCommand):
-    help = 'Add invented sample games, news and jobs. Entries that already exist are left as they are.'
+    help = 'Add invented sample games and news. Entries that already exist are left as they are.'
 
     @transaction.atomic
     def handle(self, *args, **options):
@@ -148,6 +125,4 @@ class Command(BaseCommand):
         for data in POSTS:
             defaults = {**data, 'game': games[data['game']]}
             added += Post.objects.get_or_create(slug=data['slug'], defaults=defaults)[1]
-        for data in JOBS:
-            added += Job.objects.get_or_create(slug=data['slug'], defaults=data)[1]
         self.stdout.write(self.style.SUCCESS(f'Added {added} sample entries.'))

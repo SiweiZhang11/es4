@@ -9,7 +9,7 @@
     <h1>{{ game.title }}</h1>
     <p class="lead">{{ game.tagline }}</p>
     {% if game.store_url or game.trailer_url %}<div class="actions">
-      {% if game.store_url %}<a class="button" href="{{ game.store_url }}">{% if game.status == 'out-now' %}Buy the game{% else %}Add to wishlist{% endif %}</a>{% endif %}
+      {% if game.store_url %}<a class="button" href="{{ game.store_url }}">{% if game.status == 'out-now' %}Download{% else %}Add to wishlist{% endif %}</a>{% endif %}
       {% if game.trailer_url %}<a class="button button-light" href="{{ game.trailer_url }}">Watch trailer</a>{% endif %}
     </div>{% endif %}
   </div>

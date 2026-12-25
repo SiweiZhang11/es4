@@ -75,13 +75,4 @@
   <ul class="rows">{% for post in posts %}{% include "includes/post_row.html" %}{% endfor %}</ul>
 </section>
 {% endif %}
-
-{% if job_count %}
-<section class="join theme-indigo">
-  <div class="wrap join-row">
-    <h2>Come and make something silly with us</h2>
-    <a class="button" href="{% url 'careers:list' %}">See {{ job_count }} open role{{ job_count|pluralize }}</a>
-  </div>
-</section>
-{% endif %}
 {% endblock %}

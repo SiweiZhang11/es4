@@ -1,6 +1,18 @@
 # ES4 website
 
-A Django site for the ES4 game studio: home, games, news, about, careers and contact.
+A website that showcases and advertises the games made by the ES4 game studio, built with Django.
+
+Visitors can browse the games, read about each one and follow the studio's news. To download a game, they click the
+link on its page, which takes them to an external website such as an app store. This site doesn't host or sell any
+games itself.
+
+It also has about and contact pages.
+
+## Adding a download link
+
+In the admin, open a game and fill in **Store url** with the address of the page where people can get it. The button
+appears on the game's page once the link is saved. Games without a link show no button, and the sample games don't have
+one. **Trailer url** works the same way for a video.
 
 ## Run it
 
@@ -15,14 +27,14 @@ python -m venv .venv
 
 The site is at http://localhost:8000 and the admin is at http://localhost:8000/admin/.
 
-`seed_demo` adds **invented** games, news and jobs. Replace or delete them before launch. Running it again leaves
+`seed_demo` adds **invented** games and news. Replace or delete them before launch. Running it again leaves
 existing entries alone, but puts back any that you deleted.
 
 ## Where things are
 
 | To change | Go to |
 | --- | --- |
-| Games, news, jobs; read contact messages | The admin |
+| Games, news; read contact messages | The admin |
 | Company name | `COMPANY_NAME` in `config/settings.py` |
 | Home and About text, hero letters | `templates/pages/` |
 | Colours, fonts, layout | `static/css/site.css` |

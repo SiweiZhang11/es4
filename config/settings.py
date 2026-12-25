@@ -52,7 +52,6 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'games',
     'news',
-    'careers',
     'pages',
 ]
 

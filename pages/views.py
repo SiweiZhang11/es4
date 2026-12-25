@@ -3,7 +3,6 @@ from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, TemplateView
 
-from careers.models import Job
 from games.models import Game
 from news.models import Post
 
@@ -21,7 +20,6 @@ class HomeView(TemplateView):
             featured=featured,
             games=[game for game in games if game != featured][:4],
             posts=Post.objects.live().select_related('game')[:3],
-            job_count=Job.objects.open().count(),
             **kwargs,
         )
 
@@ -34,17 +32,6 @@ class ContactView(CreateView):
     form_class = ContactForm
     template_name = 'pages/contact.html'
     success_url = reverse_lazy('pages:contact')
-
-    def get_initial(self):
-        initial = super().get_initial()
-        topic = self.request.GET.get('topic')
-        if topic in ContactMessage.Topic.values:
-            initial['topic'] = topic
-        job = Job.objects.open().filter(slug=self.request.GET.get('job', '')).first()
-        if job:
-            initial['topic'] = ContactMessage.Topic.JOBS
-            initial['message'] = f"I'd like to apply for the {job.title} role.\n\n"
-        return initial
 
     def form_valid(self, form):
         messages.success(self.request, 'Message received. Thanks for writing!')
